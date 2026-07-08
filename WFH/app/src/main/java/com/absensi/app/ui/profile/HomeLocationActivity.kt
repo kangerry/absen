@@ -1,5 +1,7 @@
 package com.absensi.app.ui.profile
 
+import com.absensi.app.BuildConfig
+
 import android.Manifest
 import android.content.pm.PackageManager
 import android.content.Context.MODE_PRIVATE
@@ -13,11 +15,13 @@ import com.absensi.app.data.repository.AbsensiRepository
 import com.absensi.app.databinding.ActivityHomeLocationBinding
 import com.absensi.app.ui.BaseActivity
 import com.absensi.app.utils.GPSHelper
+import com.absensi.app.utils.SessionManager
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONArray
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.tileprovider.tilesource.XYTileSource
 import org.osmdroid.util.GeoPoint
 
 class HomeLocationActivity : BaseActivity<HomeLocationViewModel>() {
@@ -25,8 +29,8 @@ class HomeLocationActivity : BaseActivity<HomeLocationViewModel>() {
     private lateinit var binding: ActivityHomeLocationBinding
     private lateinit var gpsHelper: GPSHelper
 
-    override fun createViewModel(repository: AbsensiRepository): HomeLocationViewModel {
-        return HomeLocationViewModel(repository)
+    override fun createViewModel(repository: AbsensiRepository, sessionManager: SessionManager): HomeLocationViewModel {
+        return HomeLocationViewModel(repository, sessionManager)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,6 +39,7 @@ class HomeLocationActivity : BaseActivity<HomeLocationViewModel>() {
         setContentView(binding.root)
 
         Configuration.getInstance().load(this, getSharedPreferences("osmdroid", MODE_PRIVATE))
+        Configuration.getInstance().userAgentValue = packageName
 
         gpsHelper = GPSHelper(this)
 
@@ -91,7 +96,21 @@ class HomeLocationActivity : BaseActivity<HomeLocationViewModel>() {
 
     private fun setupMap() {
         val map = binding.mapView
-        map.setTileSource(TileSourceFactory.MAPNIK)
+        val provider = BuildConfig.MAPS_PROVIDER.lowercase()
+        val tileKey = BuildConfig.MAPS_TILE_KEY
+        if (provider == "maptiler" && tileKey.isNotBlank()) {
+            val mapTiler = XYTileSource(
+                "MapTiler",
+                0,
+                19,
+                256,
+                ".png?key=$tileKey",
+                arrayOf("https://api.maptiler.com/maps/streets-v2/256/")
+            )
+            map.setTileSource(mapTiler)
+        } else {
+            map.setTileSource(TileSourceFactory.MAPNIK)
+        }
         map.setMultiTouchControls(true)
         val controller = map.controller
         controller.setZoom(5.0)
@@ -209,3 +228,4 @@ class HomeLocationActivity : BaseActivity<HomeLocationViewModel>() {
         private const val REQ_LOCATION_HOME = 4001
     }
 }
+

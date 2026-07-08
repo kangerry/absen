@@ -5,6 +5,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.absensi.app.data.repository.AbsensiRepository
 import com.absensi.app.ui.BaseViewModel
+import com.absensi.app.utils.SessionManager
 
 data class HomeLocationUiState(
     val latitude: Double? = null,
@@ -13,7 +14,8 @@ data class HomeLocationUiState(
 )
 
 class HomeLocationViewModel(
-    private val repository: AbsensiRepository
+    private val repository: AbsensiRepository,
+    private val sessionManager: SessionManager
 ) : BaseViewModel() {
 
     private val _state = MutableLiveData(HomeLocationUiState())

@@ -4,7 +4,7 @@ package com.absensi.app.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
@@ -21,10 +21,130 @@ public final class ActivityProfileBinding implements ViewBinding {
   private final ScrollView rootView;
 
   @NonNull
-  public final Button buttonHomeLocation;
+  public final LinearLayout buttonChangePassword;
 
   @NonNull
-  public final Button buttonLogout;
+  public final LinearLayout buttonHomeLocation;
+
+  @NonNull
+  public final LinearLayout buttonLogout;
+
+  @NonNull
+  public final LinearLayout menuProfileActions;
+
+  @NonNull
+  public final LinearLayout rowBlood;
+
+  @NonNull
+  public final LinearLayout rowCurrentEducation;
+
+  @NonNull
+  public final LinearLayout rowEmail;
+
+  @NonNull
+  public final LinearLayout rowEmployeeType;
+
+  @NonNull
+  public final LinearLayout rowGender;
+
+  @NonNull
+  public final LinearLayout rowGolongan;
+
+  @NonNull
+  public final LinearLayout rowKontrak;
+
+  @NonNull
+  public final LinearLayout rowLastEducation;
+
+  @NonNull
+  public final LinearLayout rowMarital;
+
+  @NonNull
+  public final LinearLayout rowName;
+
+  @NonNull
+  public final LinearLayout rowNik;
+
+  @NonNull
+  public final LinearLayout rowNip;
+
+  @NonNull
+  public final LinearLayout rowPhone;
+
+  @NonNull
+  public final LinearLayout rowPosition;
+
+  @NonNull
+  public final LinearLayout rowReligion;
+
+  @NonNull
+  public final LinearLayout rowStatus;
+
+  @NonNull
+  public final LinearLayout rowTipeAsn;
+
+  @NonNull
+  public final LinearLayout rowTmt;
+
+  @NonNull
+  public final LinearLayout rowTtl;
+
+  @NonNull
+  public final LinearLayout rowWorkUnit;
+
+  @NonNull
+  public final TextView textBloodLabel;
+
+  @NonNull
+  public final TextView textBloodValue;
+
+  @NonNull
+  public final TextView textCurrentEducationLabel;
+
+  @NonNull
+  public final TextView textCurrentEducationValue;
+
+  @NonNull
+  public final TextView textEmailLabel;
+
+  @NonNull
+  public final TextView textEmailValue;
+
+  @NonNull
+  public final TextView textEmployeeTypeLabel;
+
+  @NonNull
+  public final TextView textEmployeeTypeValue;
+
+  @NonNull
+  public final TextView textGenderLabel;
+
+  @NonNull
+  public final TextView textGenderValue;
+
+  @NonNull
+  public final TextView textGolonganLabel;
+
+  @NonNull
+  public final TextView textGolonganValue;
+
+  @NonNull
+  public final TextView textKontrakLabel;
+
+  @NonNull
+  public final TextView textKontrakValue;
+
+  @NonNull
+  public final TextView textLastEducationLabel;
+
+  @NonNull
+  public final TextView textLastEducationValue;
+
+  @NonNull
+  public final TextView textMaritalLabel;
+
+  @NonNull
+  public final TextView textMaritalValue;
 
   @NonNull
   public final TextView textNameLabel;
@@ -33,10 +153,22 @@ public final class ActivityProfileBinding implements ViewBinding {
   public final TextView textNameValue;
 
   @NonNull
+  public final TextView textNikLabel;
+
+  @NonNull
+  public final TextView textNikValue;
+
+  @NonNull
   public final TextView textNipLabel;
 
   @NonNull
   public final TextView textNipValue;
+
+  @NonNull
+  public final TextView textPhoneLabel;
+
+  @NonNull
+  public final TextView textPhoneValue;
 
   @NonNull
   public final TextView textPositionLabel;
@@ -45,7 +177,37 @@ public final class ActivityProfileBinding implements ViewBinding {
   public final TextView textPositionValue;
 
   @NonNull
+  public final TextView textReligionLabel;
+
+  @NonNull
+  public final TextView textReligionValue;
+
+  @NonNull
+  public final TextView textStatusLabel;
+
+  @NonNull
+  public final TextView textStatusValue;
+
+  @NonNull
+  public final TextView textTipeAsnLabel;
+
+  @NonNull
+  public final TextView textTipeAsnValue;
+
+  @NonNull
   public final TextView textTitle;
+
+  @NonNull
+  public final TextView textTmtLabel;
+
+  @NonNull
+  public final TextView textTmtValue;
+
+  @NonNull
+  public final TextView textTtlLabel;
+
+  @NonNull
+  public final TextView textTtlValue;
 
   @NonNull
   public final TextView textWorkUnitLabel;
@@ -53,22 +215,102 @@ public final class ActivityProfileBinding implements ViewBinding {
   @NonNull
   public final TextView textWorkUnitValue;
 
-  private ActivityProfileBinding(@NonNull ScrollView rootView, @NonNull Button buttonHomeLocation,
-      @NonNull Button buttonLogout, @NonNull TextView textNameLabel,
-      @NonNull TextView textNameValue, @NonNull TextView textNipLabel,
-      @NonNull TextView textNipValue, @NonNull TextView textPositionLabel,
-      @NonNull TextView textPositionValue, @NonNull TextView textTitle,
+  private ActivityProfileBinding(@NonNull ScrollView rootView,
+      @NonNull LinearLayout buttonChangePassword, @NonNull LinearLayout buttonHomeLocation,
+      @NonNull LinearLayout buttonLogout, @NonNull LinearLayout menuProfileActions,
+      @NonNull LinearLayout rowBlood, @NonNull LinearLayout rowCurrentEducation,
+      @NonNull LinearLayout rowEmail, @NonNull LinearLayout rowEmployeeType,
+      @NonNull LinearLayout rowGender, @NonNull LinearLayout rowGolongan,
+      @NonNull LinearLayout rowKontrak, @NonNull LinearLayout rowLastEducation,
+      @NonNull LinearLayout rowMarital, @NonNull LinearLayout rowName, @NonNull LinearLayout rowNik,
+      @NonNull LinearLayout rowNip, @NonNull LinearLayout rowPhone,
+      @NonNull LinearLayout rowPosition, @NonNull LinearLayout rowReligion,
+      @NonNull LinearLayout rowStatus, @NonNull LinearLayout rowTipeAsn,
+      @NonNull LinearLayout rowTmt, @NonNull LinearLayout rowTtl, @NonNull LinearLayout rowWorkUnit,
+      @NonNull TextView textBloodLabel, @NonNull TextView textBloodValue,
+      @NonNull TextView textCurrentEducationLabel, @NonNull TextView textCurrentEducationValue,
+      @NonNull TextView textEmailLabel, @NonNull TextView textEmailValue,
+      @NonNull TextView textEmployeeTypeLabel, @NonNull TextView textEmployeeTypeValue,
+      @NonNull TextView textGenderLabel, @NonNull TextView textGenderValue,
+      @NonNull TextView textGolonganLabel, @NonNull TextView textGolonganValue,
+      @NonNull TextView textKontrakLabel, @NonNull TextView textKontrakValue,
+      @NonNull TextView textLastEducationLabel, @NonNull TextView textLastEducationValue,
+      @NonNull TextView textMaritalLabel, @NonNull TextView textMaritalValue,
+      @NonNull TextView textNameLabel, @NonNull TextView textNameValue,
+      @NonNull TextView textNikLabel, @NonNull TextView textNikValue,
+      @NonNull TextView textNipLabel, @NonNull TextView textNipValue,
+      @NonNull TextView textPhoneLabel, @NonNull TextView textPhoneValue,
+      @NonNull TextView textPositionLabel, @NonNull TextView textPositionValue,
+      @NonNull TextView textReligionLabel, @NonNull TextView textReligionValue,
+      @NonNull TextView textStatusLabel, @NonNull TextView textStatusValue,
+      @NonNull TextView textTipeAsnLabel, @NonNull TextView textTipeAsnValue,
+      @NonNull TextView textTitle, @NonNull TextView textTmtLabel, @NonNull TextView textTmtValue,
+      @NonNull TextView textTtlLabel, @NonNull TextView textTtlValue,
       @NonNull TextView textWorkUnitLabel, @NonNull TextView textWorkUnitValue) {
     this.rootView = rootView;
+    this.buttonChangePassword = buttonChangePassword;
     this.buttonHomeLocation = buttonHomeLocation;
     this.buttonLogout = buttonLogout;
+    this.menuProfileActions = menuProfileActions;
+    this.rowBlood = rowBlood;
+    this.rowCurrentEducation = rowCurrentEducation;
+    this.rowEmail = rowEmail;
+    this.rowEmployeeType = rowEmployeeType;
+    this.rowGender = rowGender;
+    this.rowGolongan = rowGolongan;
+    this.rowKontrak = rowKontrak;
+    this.rowLastEducation = rowLastEducation;
+    this.rowMarital = rowMarital;
+    this.rowName = rowName;
+    this.rowNik = rowNik;
+    this.rowNip = rowNip;
+    this.rowPhone = rowPhone;
+    this.rowPosition = rowPosition;
+    this.rowReligion = rowReligion;
+    this.rowStatus = rowStatus;
+    this.rowTipeAsn = rowTipeAsn;
+    this.rowTmt = rowTmt;
+    this.rowTtl = rowTtl;
+    this.rowWorkUnit = rowWorkUnit;
+    this.textBloodLabel = textBloodLabel;
+    this.textBloodValue = textBloodValue;
+    this.textCurrentEducationLabel = textCurrentEducationLabel;
+    this.textCurrentEducationValue = textCurrentEducationValue;
+    this.textEmailLabel = textEmailLabel;
+    this.textEmailValue = textEmailValue;
+    this.textEmployeeTypeLabel = textEmployeeTypeLabel;
+    this.textEmployeeTypeValue = textEmployeeTypeValue;
+    this.textGenderLabel = textGenderLabel;
+    this.textGenderValue = textGenderValue;
+    this.textGolonganLabel = textGolonganLabel;
+    this.textGolonganValue = textGolonganValue;
+    this.textKontrakLabel = textKontrakLabel;
+    this.textKontrakValue = textKontrakValue;
+    this.textLastEducationLabel = textLastEducationLabel;
+    this.textLastEducationValue = textLastEducationValue;
+    this.textMaritalLabel = textMaritalLabel;
+    this.textMaritalValue = textMaritalValue;
     this.textNameLabel = textNameLabel;
     this.textNameValue = textNameValue;
+    this.textNikLabel = textNikLabel;
+    this.textNikValue = textNikValue;
     this.textNipLabel = textNipLabel;
     this.textNipValue = textNipValue;
+    this.textPhoneLabel = textPhoneLabel;
+    this.textPhoneValue = textPhoneValue;
     this.textPositionLabel = textPositionLabel;
     this.textPositionValue = textPositionValue;
+    this.textReligionLabel = textReligionLabel;
+    this.textReligionValue = textReligionValue;
+    this.textStatusLabel = textStatusLabel;
+    this.textStatusValue = textStatusValue;
+    this.textTipeAsnLabel = textTipeAsnLabel;
+    this.textTipeAsnValue = textTipeAsnValue;
     this.textTitle = textTitle;
+    this.textTmtLabel = textTmtLabel;
+    this.textTmtValue = textTmtValue;
+    this.textTtlLabel = textTtlLabel;
+    this.textTtlValue = textTtlValue;
     this.textWorkUnitLabel = textWorkUnitLabel;
     this.textWorkUnitValue = textWorkUnitValue;
   }
@@ -100,15 +342,255 @@ public final class ActivityProfileBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.buttonChangePassword;
+      LinearLayout buttonChangePassword = ViewBindings.findChildViewById(rootView, id);
+      if (buttonChangePassword == null) {
+        break missingId;
+      }
+
       id = R.id.buttonHomeLocation;
-      Button buttonHomeLocation = ViewBindings.findChildViewById(rootView, id);
+      LinearLayout buttonHomeLocation = ViewBindings.findChildViewById(rootView, id);
       if (buttonHomeLocation == null) {
         break missingId;
       }
 
       id = R.id.buttonLogout;
-      Button buttonLogout = ViewBindings.findChildViewById(rootView, id);
+      LinearLayout buttonLogout = ViewBindings.findChildViewById(rootView, id);
       if (buttonLogout == null) {
+        break missingId;
+      }
+
+      id = R.id.menuProfileActions;
+      LinearLayout menuProfileActions = ViewBindings.findChildViewById(rootView, id);
+      if (menuProfileActions == null) {
+        break missingId;
+      }
+
+      id = R.id.rowBlood;
+      LinearLayout rowBlood = ViewBindings.findChildViewById(rootView, id);
+      if (rowBlood == null) {
+        break missingId;
+      }
+
+      id = R.id.rowCurrentEducation;
+      LinearLayout rowCurrentEducation = ViewBindings.findChildViewById(rootView, id);
+      if (rowCurrentEducation == null) {
+        break missingId;
+      }
+
+      id = R.id.rowEmail;
+      LinearLayout rowEmail = ViewBindings.findChildViewById(rootView, id);
+      if (rowEmail == null) {
+        break missingId;
+      }
+
+      id = R.id.rowEmployeeType;
+      LinearLayout rowEmployeeType = ViewBindings.findChildViewById(rootView, id);
+      if (rowEmployeeType == null) {
+        break missingId;
+      }
+
+      id = R.id.rowGender;
+      LinearLayout rowGender = ViewBindings.findChildViewById(rootView, id);
+      if (rowGender == null) {
+        break missingId;
+      }
+
+      id = R.id.rowGolongan;
+      LinearLayout rowGolongan = ViewBindings.findChildViewById(rootView, id);
+      if (rowGolongan == null) {
+        break missingId;
+      }
+
+      id = R.id.rowKontrak;
+      LinearLayout rowKontrak = ViewBindings.findChildViewById(rootView, id);
+      if (rowKontrak == null) {
+        break missingId;
+      }
+
+      id = R.id.rowLastEducation;
+      LinearLayout rowLastEducation = ViewBindings.findChildViewById(rootView, id);
+      if (rowLastEducation == null) {
+        break missingId;
+      }
+
+      id = R.id.rowMarital;
+      LinearLayout rowMarital = ViewBindings.findChildViewById(rootView, id);
+      if (rowMarital == null) {
+        break missingId;
+      }
+
+      id = R.id.rowName;
+      LinearLayout rowName = ViewBindings.findChildViewById(rootView, id);
+      if (rowName == null) {
+        break missingId;
+      }
+
+      id = R.id.rowNik;
+      LinearLayout rowNik = ViewBindings.findChildViewById(rootView, id);
+      if (rowNik == null) {
+        break missingId;
+      }
+
+      id = R.id.rowNip;
+      LinearLayout rowNip = ViewBindings.findChildViewById(rootView, id);
+      if (rowNip == null) {
+        break missingId;
+      }
+
+      id = R.id.rowPhone;
+      LinearLayout rowPhone = ViewBindings.findChildViewById(rootView, id);
+      if (rowPhone == null) {
+        break missingId;
+      }
+
+      id = R.id.rowPosition;
+      LinearLayout rowPosition = ViewBindings.findChildViewById(rootView, id);
+      if (rowPosition == null) {
+        break missingId;
+      }
+
+      id = R.id.rowReligion;
+      LinearLayout rowReligion = ViewBindings.findChildViewById(rootView, id);
+      if (rowReligion == null) {
+        break missingId;
+      }
+
+      id = R.id.rowStatus;
+      LinearLayout rowStatus = ViewBindings.findChildViewById(rootView, id);
+      if (rowStatus == null) {
+        break missingId;
+      }
+
+      id = R.id.rowTipeAsn;
+      LinearLayout rowTipeAsn = ViewBindings.findChildViewById(rootView, id);
+      if (rowTipeAsn == null) {
+        break missingId;
+      }
+
+      id = R.id.rowTmt;
+      LinearLayout rowTmt = ViewBindings.findChildViewById(rootView, id);
+      if (rowTmt == null) {
+        break missingId;
+      }
+
+      id = R.id.rowTtl;
+      LinearLayout rowTtl = ViewBindings.findChildViewById(rootView, id);
+      if (rowTtl == null) {
+        break missingId;
+      }
+
+      id = R.id.rowWorkUnit;
+      LinearLayout rowWorkUnit = ViewBindings.findChildViewById(rootView, id);
+      if (rowWorkUnit == null) {
+        break missingId;
+      }
+
+      id = R.id.textBloodLabel;
+      TextView textBloodLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textBloodLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textBloodValue;
+      TextView textBloodValue = ViewBindings.findChildViewById(rootView, id);
+      if (textBloodValue == null) {
+        break missingId;
+      }
+
+      id = R.id.textCurrentEducationLabel;
+      TextView textCurrentEducationLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textCurrentEducationLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textCurrentEducationValue;
+      TextView textCurrentEducationValue = ViewBindings.findChildViewById(rootView, id);
+      if (textCurrentEducationValue == null) {
+        break missingId;
+      }
+
+      id = R.id.textEmailLabel;
+      TextView textEmailLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textEmailLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textEmailValue;
+      TextView textEmailValue = ViewBindings.findChildViewById(rootView, id);
+      if (textEmailValue == null) {
+        break missingId;
+      }
+
+      id = R.id.textEmployeeTypeLabel;
+      TextView textEmployeeTypeLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textEmployeeTypeLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textEmployeeTypeValue;
+      TextView textEmployeeTypeValue = ViewBindings.findChildViewById(rootView, id);
+      if (textEmployeeTypeValue == null) {
+        break missingId;
+      }
+
+      id = R.id.textGenderLabel;
+      TextView textGenderLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textGenderLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textGenderValue;
+      TextView textGenderValue = ViewBindings.findChildViewById(rootView, id);
+      if (textGenderValue == null) {
+        break missingId;
+      }
+
+      id = R.id.textGolonganLabel;
+      TextView textGolonganLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textGolonganLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textGolonganValue;
+      TextView textGolonganValue = ViewBindings.findChildViewById(rootView, id);
+      if (textGolonganValue == null) {
+        break missingId;
+      }
+
+      id = R.id.textKontrakLabel;
+      TextView textKontrakLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textKontrakLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textKontrakValue;
+      TextView textKontrakValue = ViewBindings.findChildViewById(rootView, id);
+      if (textKontrakValue == null) {
+        break missingId;
+      }
+
+      id = R.id.textLastEducationLabel;
+      TextView textLastEducationLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textLastEducationLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textLastEducationValue;
+      TextView textLastEducationValue = ViewBindings.findChildViewById(rootView, id);
+      if (textLastEducationValue == null) {
+        break missingId;
+      }
+
+      id = R.id.textMaritalLabel;
+      TextView textMaritalLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textMaritalLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textMaritalValue;
+      TextView textMaritalValue = ViewBindings.findChildViewById(rootView, id);
+      if (textMaritalValue == null) {
         break missingId;
       }
 
@@ -124,6 +606,18 @@ public final class ActivityProfileBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.textNikLabel;
+      TextView textNikLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textNikLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textNikValue;
+      TextView textNikValue = ViewBindings.findChildViewById(rootView, id);
+      if (textNikValue == null) {
+        break missingId;
+      }
+
       id = R.id.textNipLabel;
       TextView textNipLabel = ViewBindings.findChildViewById(rootView, id);
       if (textNipLabel == null) {
@@ -133,6 +627,18 @@ public final class ActivityProfileBinding implements ViewBinding {
       id = R.id.textNipValue;
       TextView textNipValue = ViewBindings.findChildViewById(rootView, id);
       if (textNipValue == null) {
+        break missingId;
+      }
+
+      id = R.id.textPhoneLabel;
+      TextView textPhoneLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textPhoneLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textPhoneValue;
+      TextView textPhoneValue = ViewBindings.findChildViewById(rootView, id);
+      if (textPhoneValue == null) {
         break missingId;
       }
 
@@ -148,9 +654,69 @@ public final class ActivityProfileBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.textReligionLabel;
+      TextView textReligionLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textReligionLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textReligionValue;
+      TextView textReligionValue = ViewBindings.findChildViewById(rootView, id);
+      if (textReligionValue == null) {
+        break missingId;
+      }
+
+      id = R.id.textStatusLabel;
+      TextView textStatusLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textStatusLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textStatusValue;
+      TextView textStatusValue = ViewBindings.findChildViewById(rootView, id);
+      if (textStatusValue == null) {
+        break missingId;
+      }
+
+      id = R.id.textTipeAsnLabel;
+      TextView textTipeAsnLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textTipeAsnLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textTipeAsnValue;
+      TextView textTipeAsnValue = ViewBindings.findChildViewById(rootView, id);
+      if (textTipeAsnValue == null) {
+        break missingId;
+      }
+
       id = R.id.textTitle;
       TextView textTitle = ViewBindings.findChildViewById(rootView, id);
       if (textTitle == null) {
+        break missingId;
+      }
+
+      id = R.id.textTmtLabel;
+      TextView textTmtLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textTmtLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textTmtValue;
+      TextView textTmtValue = ViewBindings.findChildViewById(rootView, id);
+      if (textTmtValue == null) {
+        break missingId;
+      }
+
+      id = R.id.textTtlLabel;
+      TextView textTtlLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textTtlLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textTtlValue;
+      TextView textTtlValue = ViewBindings.findChildViewById(rootView, id);
+      if (textTtlValue == null) {
         break missingId;
       }
 
@@ -166,9 +732,20 @@ public final class ActivityProfileBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityProfileBinding((ScrollView) rootView, buttonHomeLocation, buttonLogout,
-          textNameLabel, textNameValue, textNipLabel, textNipValue, textPositionLabel,
-          textPositionValue, textTitle, textWorkUnitLabel, textWorkUnitValue);
+      return new ActivityProfileBinding((ScrollView) rootView, buttonChangePassword,
+          buttonHomeLocation, buttonLogout, menuProfileActions, rowBlood, rowCurrentEducation,
+          rowEmail, rowEmployeeType, rowGender, rowGolongan, rowKontrak, rowLastEducation,
+          rowMarital, rowName, rowNik, rowNip, rowPhone, rowPosition, rowReligion, rowStatus,
+          rowTipeAsn, rowTmt, rowTtl, rowWorkUnit, textBloodLabel, textBloodValue,
+          textCurrentEducationLabel, textCurrentEducationValue, textEmailLabel, textEmailValue,
+          textEmployeeTypeLabel, textEmployeeTypeValue, textGenderLabel, textGenderValue,
+          textGolonganLabel, textGolonganValue, textKontrakLabel, textKontrakValue,
+          textLastEducationLabel, textLastEducationValue, textMaritalLabel, textMaritalValue,
+          textNameLabel, textNameValue, textNikLabel, textNikValue, textNipLabel, textNipValue,
+          textPhoneLabel, textPhoneValue, textPositionLabel, textPositionValue, textReligionLabel,
+          textReligionValue, textStatusLabel, textStatusValue, textTipeAsnLabel, textTipeAsnValue,
+          textTitle, textTmtLabel, textTmtValue, textTtlLabel, textTtlValue, textWorkUnitLabel,
+          textWorkUnitValue);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

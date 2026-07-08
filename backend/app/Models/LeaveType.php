@@ -21,6 +21,8 @@ class LeaveType extends Model
         'Tidak Terbaca Sistem',
         'Mangkir Absen',
         'Cuti',
+        'Cuti Alasan Penting',
+        'Cuti Sakit',
         'Cuti Biasa',
         'Cuti Hamil',
         'Cuti Ibadah Haji',

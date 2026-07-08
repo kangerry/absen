@@ -7,11 +7,13 @@
     <uses-sdk
         android:minSdkVersion="24"
         android:targetSdkVersion="34" />
-
+    ```
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    ```
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -47,18 +49,38 @@
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:debuggable="true"
         android:extractNativeLibs="false"
+        android:icon="@mipmap/ic_launcher"
         android:label="Absensi WFH"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:testOnly="true"
         android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar" >
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.absensi.app.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" >
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
         <activity
             android:name="com.absensi.app.ui.absensi.AbsensiActivity"
             android:exported="false" />
+        <activity
+            android:name="com.absensi.app.ui.dashboard.DashboardActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask" />
         <activity
             android:name="com.absensi.app.ui.profile.ProfileActivity"
             android:exported="false" />
         <activity
             android:name="com.absensi.app.ui.profile.HomeLocationActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.absensi.app.ui.tracking.TrackingActivity"
             android:exported="false" />
         <activity
             android:name="com.absensi.app.ui.riwayat.RiwayatActivity"
@@ -67,14 +89,25 @@
             android:name="com.absensi.app.ui.profile.ChangePasswordActivity"
             android:exported="false" />
         <activity
-            android:name="com.absensi.app.ui.login.LoginActivity"
-            android:exported="true" >
+            android:name="com.absensi.app.ui.report.UploadReportActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.absensi.app.ui.splash.SplashActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name="com.absensi.app.ui.login.LoginActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask" />
 
         <service
             android:name="com.absensi.app.service.LocationService"

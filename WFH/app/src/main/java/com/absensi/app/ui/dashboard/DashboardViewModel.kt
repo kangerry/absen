@@ -6,9 +6,11 @@ import com.absensi.app.data.repository.AbsensiRepository
 import com.absensi.app.ui.BaseViewModel
 import com.absensi.app.utils.DebugState
 import com.absensi.app.utils.DebugStore
+import com.absensi.app.utils.SessionManager
 
 class DashboardViewModel(
-    private val repository: AbsensiRepository
+    private val repository: AbsensiRepository,
+    private val sessionManager: SessionManager
 ) : BaseViewModel() {
 
     private val _debugState = MutableLiveData<DebugState>()

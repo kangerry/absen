@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="black">#000000</color>
     <color name="loginDivider">#E0E0E0</color>
     <color name="loginPrimary">#FF9800</color>
     <color name="loginPrimaryDark">#F57C00</color>

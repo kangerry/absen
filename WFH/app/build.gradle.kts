@@ -4,6 +4,25 @@ plugins {
     id("kotlin-kapt")
 }
 
+import java.util.Properties
+
+val localProps = Properties()
+val localPropsFile = rootProject.file("local.properties")
+if (localPropsFile.exists()) {
+    localPropsFile.inputStream().use { localProps.load(it) }
+}
+
+val backendEnvCandidates = listOf(
+    rootProject.file("../backend/.env"),
+    rootProject.file("../../backend/.env"),
+    file("E:/absen/backend/.env")
+)
+val backendEnvFile = backendEnvCandidates.firstOrNull { it.exists() }
+val backendEnvLines = if (backendEnvFile != null) backendEnvFile.readLines() else emptyList()
+fun envValue(key: String): String = backendEnvLines.firstOrNull { it.trim().startsWith("$key=") }?.substringAfter("$key=")?.trim() ?: ""
+val mapsProvider: String = (localProps.getProperty("MAPS_PROVIDER") ?: envValue("MAPS_PROVIDER")).ifBlank { "maptiler" }
+val mapsTileKey: String = (localProps.getProperty("MAPS_TILE_KEY") ?: envValue("MAPS_TILE_KEY")).ifBlank { localProps.getProperty("MAPS_API_KEY") ?: envValue("MAPS_API_KEY") }
+
 android {
     namespace = "com.absensi.app"
     compileSdk = 34
@@ -16,6 +35,8 @@ android {
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "MAPS_PROVIDER", "\"$mapsProvider\"")
+        buildConfigField("String", "MAPS_TILE_KEY", "\"$mapsTileKey\"")
     }
 
     buildTypes {
@@ -42,6 +63,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -80,3 +102,4 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
 }
+

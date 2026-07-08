@@ -4,7 +4,6 @@ package com.absensi.app.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
@@ -15,6 +14,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.absensi.app.R;
+import com.google.android.material.button.MaterialButton;
 import java.lang.NullPointerException;
 import java.lang.Override;
 import java.lang.String;
@@ -24,13 +24,25 @@ public final class ActivityRiwayatBinding implements ViewBinding {
   private final ConstraintLayout rootView;
 
   @NonNull
-  public final Button buttonFilter;
+  public final MaterialButton buttonDownloadExcel;
+
+  @NonNull
+  public final MaterialButton buttonDownloadPdf;
+
+  @NonNull
+  public final MaterialButton buttonFilter;
 
   @NonNull
   public final EditText editEndDate;
 
   @NonNull
+  public final EditText editMonth;
+
+  @NonNull
   public final EditText editStartDate;
+
+  @NonNull
+  public final EditText editYear;
 
   @NonNull
   public final LinearLayout filterContainer;
@@ -41,14 +53,20 @@ public final class ActivityRiwayatBinding implements ViewBinding {
   @NonNull
   public final SwipeRefreshLayout swipeRefresh;
 
-  private ActivityRiwayatBinding(@NonNull ConstraintLayout rootView, @NonNull Button buttonFilter,
-      @NonNull EditText editEndDate, @NonNull EditText editStartDate,
+  private ActivityRiwayatBinding(@NonNull ConstraintLayout rootView,
+      @NonNull MaterialButton buttonDownloadExcel, @NonNull MaterialButton buttonDownloadPdf,
+      @NonNull MaterialButton buttonFilter, @NonNull EditText editEndDate,
+      @NonNull EditText editMonth, @NonNull EditText editStartDate, @NonNull EditText editYear,
       @NonNull LinearLayout filterContainer, @NonNull RecyclerView recyclerView,
       @NonNull SwipeRefreshLayout swipeRefresh) {
     this.rootView = rootView;
+    this.buttonDownloadExcel = buttonDownloadExcel;
+    this.buttonDownloadPdf = buttonDownloadPdf;
     this.buttonFilter = buttonFilter;
     this.editEndDate = editEndDate;
+    this.editMonth = editMonth;
     this.editStartDate = editStartDate;
+    this.editYear = editYear;
     this.filterContainer = filterContainer;
     this.recyclerView = recyclerView;
     this.swipeRefresh = swipeRefresh;
@@ -81,8 +99,20 @@ public final class ActivityRiwayatBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.buttonDownloadExcel;
+      MaterialButton buttonDownloadExcel = ViewBindings.findChildViewById(rootView, id);
+      if (buttonDownloadExcel == null) {
+        break missingId;
+      }
+
+      id = R.id.buttonDownloadPdf;
+      MaterialButton buttonDownloadPdf = ViewBindings.findChildViewById(rootView, id);
+      if (buttonDownloadPdf == null) {
+        break missingId;
+      }
+
       id = R.id.buttonFilter;
-      Button buttonFilter = ViewBindings.findChildViewById(rootView, id);
+      MaterialButton buttonFilter = ViewBindings.findChildViewById(rootView, id);
       if (buttonFilter == null) {
         break missingId;
       }
@@ -93,9 +123,21 @@ public final class ActivityRiwayatBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.editMonth;
+      EditText editMonth = ViewBindings.findChildViewById(rootView, id);
+      if (editMonth == null) {
+        break missingId;
+      }
+
       id = R.id.editStartDate;
       EditText editStartDate = ViewBindings.findChildViewById(rootView, id);
       if (editStartDate == null) {
+        break missingId;
+      }
+
+      id = R.id.editYear;
+      EditText editYear = ViewBindings.findChildViewById(rootView, id);
+      if (editYear == null) {
         break missingId;
       }
 
@@ -117,8 +159,9 @@ public final class ActivityRiwayatBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityRiwayatBinding((ConstraintLayout) rootView, buttonFilter, editEndDate,
-          editStartDate, filterContainer, recyclerView, swipeRefresh);
+      return new ActivityRiwayatBinding((ConstraintLayout) rootView, buttonDownloadExcel,
+          buttonDownloadPdf, buttonFilter, editEndDate, editMonth, editStartDate, editYear,
+          filterContainer, recyclerView, swipeRefresh);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

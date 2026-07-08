@@ -5,13 +5,14 @@ import android.widget.Toast
 import com.absensi.app.data.repository.AbsensiRepository
 import com.absensi.app.databinding.ActivityChangePasswordBinding
 import com.absensi.app.ui.BaseActivity
+import com.absensi.app.utils.SessionManager
 
 class ChangePasswordActivity : BaseActivity<ChangePasswordViewModel>() {
 
     private lateinit var binding: ActivityChangePasswordBinding
 
-    override fun createViewModel(repository: AbsensiRepository): ChangePasswordViewModel {
-        return ChangePasswordViewModel(repository)
+    override fun createViewModel(repository: AbsensiRepository, sessionManager: SessionManager): ChangePasswordViewModel {
+        return ChangePasswordViewModel(repository, sessionManager)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import com.absensi.app.data.model.AttendanceResponse
 import com.absensi.app.data.repository.AbsensiRepository
 import com.absensi.app.ui.BaseViewModel
+import com.absensi.app.utils.SessionManager
 
 data class RiwayatItem(
     val date: String,
@@ -14,7 +15,8 @@ data class RiwayatItem(
 )
 
 class RiwayatViewModel(
-    private val repository: AbsensiRepository
+    private val repository: AbsensiRepository,
+    private val sessionManager: SessionManager
 ) : BaseViewModel() {
 
     private val _loading = MutableLiveData(false)

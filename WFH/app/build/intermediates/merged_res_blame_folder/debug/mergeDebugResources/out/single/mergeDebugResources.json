@@ -1,46 +1,170 @@
 [
     {
-        "merged": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-debug-4:\\layout_activity_login.xml.flat",
-        "source": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-main-6:\\layout\\activity_login.xml"
+        "merged": "com.absensi.app-debug-4:/mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-xxxhdpi/ic_launcher.webp"
     },
     {
-        "merged": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-debug-4:\\layout_activity_dashboard.xml.flat",
-        "source": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-main-6:\\layout\\activity_dashboard.xml"
+        "merged": "com.absensi.app-debug-4:/drawable_ic_absen_wfh.png.flat",
+        "source": "com.absensi.app-main-6:/drawable/ic_absen_wfh.png"
     },
     {
-        "merged": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-debug-4:\\layout_item_riwayat.xml.flat",
-        "source": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-main-6:\\layout\\item_riwayat.xml"
+        "merged": "com.absensi.app-debug-4:/drawable_bg_button_orange.xml.flat",
+        "source": "com.absensi.app-main-6:/drawable/bg_button_orange.xml"
     },
     {
-        "merged": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-debug-4:\\layout_activity_change_password.xml.flat",
-        "source": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-main-6:\\layout\\activity_change_password.xml"
+        "merged": "com.absensi.app-debug-4:/mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-xxhdpi/ic_launcher.webp"
     },
     {
-        "merged": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-debug-4:\\layout_activity_home_location.xml.flat",
-        "source": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-main-6:\\layout\\activity_home_location.xml"
+        "merged": "com.absensi.app-debug-4:/layout_item_riwayat.xml.flat",
+        "source": "com.absensi.app-main-6:/layout/item_riwayat.xml"
     },
     {
-        "merged": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-debug-4:\\layout_activity_profile.xml.flat",
-        "source": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-main-6:\\layout\\activity_profile.xml"
+        "merged": "com.absensi.app-debug-4:/layout_activity_change_password.xml.flat",
+        "source": "com.absensi.app-main-6:/layout/activity_change_password.xml"
     },
     {
-        "merged": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-debug-4:\\drawable_logo.png.flat",
-        "source": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-main-6:\\drawable\\logo.png"
+        "merged": "com.absensi.app-debug-4:/layout_activity_home_location.xml.flat",
+        "source": "com.absensi.app-main-6:/layout/activity_home_location.xml"
     },
     {
-        "merged": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-debug-4:\\layout_activity_riwayat.xml.flat",
-        "source": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-main-6:\\layout\\activity_riwayat.xml"
+        "merged": "com.absensi.app-debug-4:/drawable_ic_set_lokasi_rumah.png.flat",
+        "source": "com.absensi.app-main-6:/drawable/ic_set_lokasi_rumah.png"
     },
     {
-        "merged": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-debug-4:\\layout_activity_absensi.xml.flat",
-        "source": "E:\\komera\\gradle_user_home\\daemon\\8.13\\com.absensi.app-main-6:\\layout\\activity_absensi.xml"
+        "merged": "com.absensi.app-debug-4:/layout_activity_absensi.xml.flat",
+        "source": "com.absensi.app-main-6:/layout/activity_absensi.xml"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/drawable_logo_bawaslu.png.flat",
+        "source": "com.absensi.app-main-6:/drawable/logo_bawaslu.png"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/drawable_ic_ubah_password.png.flat",
+        "source": "com.absensi.app-main-6:/drawable/ic_ubah_password.png"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/drawable_bg.png.flat",
+        "source": "com.absensi.app-main-6:/drawable/bg.png"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/drawable_ic_profile_pegawai.png.flat",
+        "source": "com.absensi.app-main-6:/drawable/ic_profile_pegawai.png"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.absensi.app-main-6:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/layout_activity_dashboard.xml.flat",
+        "source": "com.absensi.app-main-6:/layout/activity_dashboard.xml"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-xhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-xhdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/layout_activity_riwayat.xml.flat",
+        "source": "com.absensi.app-main-6:/layout/activity_riwayat.xml"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.absensi.app-main-6:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/drawable_ic_absen_pulang.png.flat",
+        "source": "com.absensi.app-main-6:/drawable/ic_absen_pulang.png"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-xxxhdpi/ic_launcher_round.webp"
     },
     {
         "merged": "com.absensi.app-debug-4:/layout_activity_login.xml.flat",
         "source": "com.absensi.app-main-6:/layout/activity_login.xml"
     },
     {
-        "merged": "com.absensi.app-debug-4:/drawable_logo_bawaslu.png.flat",
-        "source": "com.absensi.app-main-6:/drawable/logo_bawaslu.png"
+        "merged": "com.absensi.app-debug-4:/drawable_ic_logout.png.flat",
+        "source": "com.absensi.app-main-6:/drawable/ic_logout.png"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/layout_activity_upload_report.xml.flat",
+        "source": "com.absensi.app-main-6:/layout/activity_upload_report.xml"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-xhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-mdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-mdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-xxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-xxhdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/drawable_bg_menu_circle.xml.flat",
+        "source": "com.absensi.app-main-6:/drawable/bg_menu_circle.xml"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-hdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-xhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-xxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/layout_activity_profile.xml.flat",
+        "source": "com.absensi.app-main-6:/layout/activity_profile.xml"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-hdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-hdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-mdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/drawable_ic_riwayat_absensi.png.flat",
+        "source": "com.absensi.app-main-6:/drawable/ic_riwayat_absensi.png"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-xxxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-xxxhdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.absensi.app-main-6:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/xml_file_paths.xml.flat",
+        "source": "com.absensi.app-main-6:/xml/file_paths.xml"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/drawable_logo.png.flat",
+        "source": "com.absensi.app-main-6:/drawable/logo.png"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-mdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "com.absensi.app-main-6:/mipmap-hdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/layout_activity_tracking.xml.flat",
+        "source": "com.absensi.app-main-6:/layout/activity_tracking.xml"
+    },
+    {
+        "merged": "com.absensi.app-debug-4:/drawable_ic_absen_masuk.png.flat",
+        "source": "com.absensi.app-main-6:/drawable/ic_absen_masuk.png"
     }
 ]

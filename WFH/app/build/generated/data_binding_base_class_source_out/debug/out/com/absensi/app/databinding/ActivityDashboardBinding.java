@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
@@ -23,25 +24,46 @@ public final class ActivityDashboardBinding implements ViewBinding {
   private final ConstraintLayout rootView;
 
   @NonNull
-  public final Button buttonAbsensi;
+  public final LinearLayout buttonAbsensi;
 
   @NonNull
-  public final Button buttonProfile;
+  public final LinearLayout buttonChangePhoto;
+
+  @NonNull
+  public final LinearLayout buttonProfile;
 
   @NonNull
   public final Button buttonRefreshDebug;
 
   @NonNull
-  public final Button buttonRiwayat;
+  public final LinearLayout buttonRiwayat;
 
   @NonNull
-  public final Button buttonStartTracking;
+  public final LinearLayout buttonTracking;
 
   @NonNull
-  public final Button buttonStopTracking;
+  public final LinearLayout buttonUploadReport;
 
   @NonNull
   public final CardView cardDebug;
+
+  @NonNull
+  public final LinearLayout headerTextContainer;
+
+  @NonNull
+  public final ImageView iconAbsen;
+
+  @NonNull
+  public final ImageView iconProfile;
+
+  @NonNull
+  public final ImageView iconRiwayat;
+
+  @NonNull
+  public final ImageView imageLogo;
+
+  @NonNull
+  public final ImageView imageProfile;
 
   @NonNull
   public final LinearLayout menuContainer;
@@ -56,6 +78,9 @@ public final class ActivityDashboardBinding implements ViewBinding {
   public final TextView textLastAttendance;
 
   @NonNull
+  public final TextView textLastCheckIn;
+
+  @NonNull
   public final TextView textLastError;
 
   @NonNull
@@ -65,33 +90,53 @@ public final class ActivityDashboardBinding implements ViewBinding {
   public final TextView textTrackingStatus;
 
   @NonNull
-  public final TextView textWelcome;
+  public final TextView textWelcomeDescription;
+
+  @NonNull
+  public final TextView textWelcomeSubtitle;
+
+  @NonNull
+  public final TextView textWelcomeTitle;
 
   private ActivityDashboardBinding(@NonNull ConstraintLayout rootView,
-      @NonNull Button buttonAbsensi, @NonNull Button buttonProfile,
-      @NonNull Button buttonRefreshDebug, @NonNull Button buttonRiwayat,
-      @NonNull Button buttonStartTracking, @NonNull Button buttonStopTracking,
-      @NonNull CardView cardDebug, @NonNull LinearLayout menuContainer,
+      @NonNull LinearLayout buttonAbsensi, @NonNull LinearLayout buttonChangePhoto,
+      @NonNull LinearLayout buttonProfile, @NonNull Button buttonRefreshDebug,
+      @NonNull LinearLayout buttonRiwayat, @NonNull LinearLayout buttonTracking,
+      @NonNull LinearLayout buttonUploadReport, @NonNull CardView cardDebug,
+      @NonNull LinearLayout headerTextContainer, @NonNull ImageView iconAbsen,
+      @NonNull ImageView iconProfile, @NonNull ImageView iconRiwayat, @NonNull ImageView imageLogo,
+      @NonNull ImageView imageProfile, @NonNull LinearLayout menuContainer,
       @NonNull TextView textDebugTitle, @NonNull TextView textInterval,
-      @NonNull TextView textLastAttendance, @NonNull TextView textLastError,
-      @NonNull TextView textLastGps, @NonNull TextView textTrackingStatus,
-      @NonNull TextView textWelcome) {
+      @NonNull TextView textLastAttendance, @NonNull TextView textLastCheckIn,
+      @NonNull TextView textLastError, @NonNull TextView textLastGps,
+      @NonNull TextView textTrackingStatus, @NonNull TextView textWelcomeDescription,
+      @NonNull TextView textWelcomeSubtitle, @NonNull TextView textWelcomeTitle) {
     this.rootView = rootView;
     this.buttonAbsensi = buttonAbsensi;
+    this.buttonChangePhoto = buttonChangePhoto;
     this.buttonProfile = buttonProfile;
     this.buttonRefreshDebug = buttonRefreshDebug;
     this.buttonRiwayat = buttonRiwayat;
-    this.buttonStartTracking = buttonStartTracking;
-    this.buttonStopTracking = buttonStopTracking;
+    this.buttonTracking = buttonTracking;
+    this.buttonUploadReport = buttonUploadReport;
     this.cardDebug = cardDebug;
+    this.headerTextContainer = headerTextContainer;
+    this.iconAbsen = iconAbsen;
+    this.iconProfile = iconProfile;
+    this.iconRiwayat = iconRiwayat;
+    this.imageLogo = imageLogo;
+    this.imageProfile = imageProfile;
     this.menuContainer = menuContainer;
     this.textDebugTitle = textDebugTitle;
     this.textInterval = textInterval;
     this.textLastAttendance = textLastAttendance;
+    this.textLastCheckIn = textLastCheckIn;
     this.textLastError = textLastError;
     this.textLastGps = textLastGps;
     this.textTrackingStatus = textTrackingStatus;
-    this.textWelcome = textWelcome;
+    this.textWelcomeDescription = textWelcomeDescription;
+    this.textWelcomeSubtitle = textWelcomeSubtitle;
+    this.textWelcomeTitle = textWelcomeTitle;
   }
 
   @Override
@@ -122,13 +167,19 @@ public final class ActivityDashboardBinding implements ViewBinding {
     int id;
     missingId: {
       id = R.id.buttonAbsensi;
-      Button buttonAbsensi = ViewBindings.findChildViewById(rootView, id);
+      LinearLayout buttonAbsensi = ViewBindings.findChildViewById(rootView, id);
       if (buttonAbsensi == null) {
         break missingId;
       }
 
+      id = R.id.buttonChangePhoto;
+      LinearLayout buttonChangePhoto = ViewBindings.findChildViewById(rootView, id);
+      if (buttonChangePhoto == null) {
+        break missingId;
+      }
+
       id = R.id.buttonProfile;
-      Button buttonProfile = ViewBindings.findChildViewById(rootView, id);
+      LinearLayout buttonProfile = ViewBindings.findChildViewById(rootView, id);
       if (buttonProfile == null) {
         break missingId;
       }
@@ -140,26 +191,62 @@ public final class ActivityDashboardBinding implements ViewBinding {
       }
 
       id = R.id.buttonRiwayat;
-      Button buttonRiwayat = ViewBindings.findChildViewById(rootView, id);
+      LinearLayout buttonRiwayat = ViewBindings.findChildViewById(rootView, id);
       if (buttonRiwayat == null) {
         break missingId;
       }
 
-      id = R.id.buttonStartTracking;
-      Button buttonStartTracking = ViewBindings.findChildViewById(rootView, id);
-      if (buttonStartTracking == null) {
+      id = R.id.buttonTracking;
+      LinearLayout buttonTracking = ViewBindings.findChildViewById(rootView, id);
+      if (buttonTracking == null) {
         break missingId;
       }
 
-      id = R.id.buttonStopTracking;
-      Button buttonStopTracking = ViewBindings.findChildViewById(rootView, id);
-      if (buttonStopTracking == null) {
+      id = R.id.buttonUploadReport;
+      LinearLayout buttonUploadReport = ViewBindings.findChildViewById(rootView, id);
+      if (buttonUploadReport == null) {
         break missingId;
       }
 
       id = R.id.cardDebug;
       CardView cardDebug = ViewBindings.findChildViewById(rootView, id);
       if (cardDebug == null) {
+        break missingId;
+      }
+
+      id = R.id.headerTextContainer;
+      LinearLayout headerTextContainer = ViewBindings.findChildViewById(rootView, id);
+      if (headerTextContainer == null) {
+        break missingId;
+      }
+
+      id = R.id.iconAbsen;
+      ImageView iconAbsen = ViewBindings.findChildViewById(rootView, id);
+      if (iconAbsen == null) {
+        break missingId;
+      }
+
+      id = R.id.iconProfile;
+      ImageView iconProfile = ViewBindings.findChildViewById(rootView, id);
+      if (iconProfile == null) {
+        break missingId;
+      }
+
+      id = R.id.iconRiwayat;
+      ImageView iconRiwayat = ViewBindings.findChildViewById(rootView, id);
+      if (iconRiwayat == null) {
+        break missingId;
+      }
+
+      id = R.id.imageLogo;
+      ImageView imageLogo = ViewBindings.findChildViewById(rootView, id);
+      if (imageLogo == null) {
+        break missingId;
+      }
+
+      id = R.id.imageProfile;
+      ImageView imageProfile = ViewBindings.findChildViewById(rootView, id);
+      if (imageProfile == null) {
         break missingId;
       }
 
@@ -187,6 +274,12 @@ public final class ActivityDashboardBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.textLastCheckIn;
+      TextView textLastCheckIn = ViewBindings.findChildViewById(rootView, id);
+      if (textLastCheckIn == null) {
+        break missingId;
+      }
+
       id = R.id.textLastError;
       TextView textLastError = ViewBindings.findChildViewById(rootView, id);
       if (textLastError == null) {
@@ -205,16 +298,30 @@ public final class ActivityDashboardBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.textWelcome;
-      TextView textWelcome = ViewBindings.findChildViewById(rootView, id);
-      if (textWelcome == null) {
+      id = R.id.textWelcomeDescription;
+      TextView textWelcomeDescription = ViewBindings.findChildViewById(rootView, id);
+      if (textWelcomeDescription == null) {
         break missingId;
       }
 
-      return new ActivityDashboardBinding((ConstraintLayout) rootView, buttonAbsensi, buttonProfile,
-          buttonRefreshDebug, buttonRiwayat, buttonStartTracking, buttonStopTracking, cardDebug,
-          menuContainer, textDebugTitle, textInterval, textLastAttendance, textLastError,
-          textLastGps, textTrackingStatus, textWelcome);
+      id = R.id.textWelcomeSubtitle;
+      TextView textWelcomeSubtitle = ViewBindings.findChildViewById(rootView, id);
+      if (textWelcomeSubtitle == null) {
+        break missingId;
+      }
+
+      id = R.id.textWelcomeTitle;
+      TextView textWelcomeTitle = ViewBindings.findChildViewById(rootView, id);
+      if (textWelcomeTitle == null) {
+        break missingId;
+      }
+
+      return new ActivityDashboardBinding((ConstraintLayout) rootView, buttonAbsensi,
+          buttonChangePhoto, buttonProfile, buttonRefreshDebug, buttonRiwayat, buttonTracking,
+          buttonUploadReport, cardDebug, headerTextContainer, iconAbsen, iconProfile, iconRiwayat,
+          imageLogo, imageProfile, menuContainer, textDebugTitle, textInterval, textLastAttendance,
+          textLastCheckIn, textLastError, textLastGps, textTrackingStatus, textWelcomeDescription,
+          textWelcomeSubtitle, textWelcomeTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

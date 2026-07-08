@@ -4,7 +4,7 @@ package com.absensi.app.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
@@ -22,10 +22,13 @@ public final class ActivityAbsensiBinding implements ViewBinding {
   private final ConstraintLayout rootView;
 
   @NonNull
-  public final Button buttonAbsenMasuk;
+  public final LinearLayout buttonAbsenMasuk;
 
   @NonNull
-  public final Button buttonAbsenPulang;
+  public final LinearLayout buttonAbsenPulang;
+
+  @NonNull
+  public final LinearLayout menuAbsensi;
 
   @NonNull
   public final ProgressBar progressBar;
@@ -34,11 +37,13 @@ public final class ActivityAbsensiBinding implements ViewBinding {
   public final TextView textTitle;
 
   private ActivityAbsensiBinding(@NonNull ConstraintLayout rootView,
-      @NonNull Button buttonAbsenMasuk, @NonNull Button buttonAbsenPulang,
-      @NonNull ProgressBar progressBar, @NonNull TextView textTitle) {
+      @NonNull LinearLayout buttonAbsenMasuk, @NonNull LinearLayout buttonAbsenPulang,
+      @NonNull LinearLayout menuAbsensi, @NonNull ProgressBar progressBar,
+      @NonNull TextView textTitle) {
     this.rootView = rootView;
     this.buttonAbsenMasuk = buttonAbsenMasuk;
     this.buttonAbsenPulang = buttonAbsenPulang;
+    this.menuAbsensi = menuAbsensi;
     this.progressBar = progressBar;
     this.textTitle = textTitle;
   }
@@ -71,14 +76,20 @@ public final class ActivityAbsensiBinding implements ViewBinding {
     int id;
     missingId: {
       id = R.id.buttonAbsenMasuk;
-      Button buttonAbsenMasuk = ViewBindings.findChildViewById(rootView, id);
+      LinearLayout buttonAbsenMasuk = ViewBindings.findChildViewById(rootView, id);
       if (buttonAbsenMasuk == null) {
         break missingId;
       }
 
       id = R.id.buttonAbsenPulang;
-      Button buttonAbsenPulang = ViewBindings.findChildViewById(rootView, id);
+      LinearLayout buttonAbsenPulang = ViewBindings.findChildViewById(rootView, id);
       if (buttonAbsenPulang == null) {
+        break missingId;
+      }
+
+      id = R.id.menuAbsensi;
+      LinearLayout menuAbsensi = ViewBindings.findChildViewById(rootView, id);
+      if (menuAbsensi == null) {
         break missingId;
       }
 
@@ -95,7 +106,7 @@ public final class ActivityAbsensiBinding implements ViewBinding {
       }
 
       return new ActivityAbsensiBinding((ConstraintLayout) rootView, buttonAbsenMasuk,
-          buttonAbsenPulang, progressBar, textTitle);
+          buttonAbsenPulang, menuAbsensi, progressBar, textTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

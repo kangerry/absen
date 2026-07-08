@@ -4,9 +4,11 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.absensi.app.data.repository.AbsensiRepository
 import com.absensi.app.ui.BaseViewModel
+import com.absensi.app.utils.SessionManager
 
 class ChangePasswordViewModel(
-    private val repository: AbsensiRepository
+    private val repository: AbsensiRepository,
+    private val sessionManager: SessionManager
 ) : BaseViewModel() {
 
     private val _loading = MutableLiveData(false)

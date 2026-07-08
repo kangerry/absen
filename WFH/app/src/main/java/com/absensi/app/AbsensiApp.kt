@@ -13,10 +13,13 @@ class AbsensiApp : Application(), Configuration.Provider {
     lateinit var repository: AbsensiRepository
         private set
 
+    lateinit var sessionManager: SessionManager
+        private set
+
     override fun onCreate() {
         super.onCreate()
 
-        val sessionManager = SessionManager(this)
+        sessionManager = SessionManager(this)
         DebugStore.init(this)
         val api = ApiClient.create(sessionManager)
         val db = AbsensiDatabase.getInstance(this)
