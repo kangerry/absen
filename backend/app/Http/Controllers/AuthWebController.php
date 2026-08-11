@@ -18,7 +18,7 @@ class AuthWebController extends Controller
             $isAdmin = $user && $user->isAdmin();
 
             return $isAdmin
-                ? redirect()->route('performance.index')
+                ? redirect()->route('dashboard')
                 : redirect()->route('employees.index');
         }
 
@@ -77,7 +77,7 @@ class AuthWebController extends Controller
         $user = Auth::user();
         $isAdmin = $user && $user->isAdmin();
 
-        $defaultRoute = $isAdmin ? route('performance.index') : route('employees.index');
+        $defaultRoute = $isAdmin ? route('dashboard') : route('employees.index');
 
         return redirect()->intended($defaultRoute);
     }

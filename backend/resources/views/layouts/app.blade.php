@@ -103,7 +103,7 @@
         <nav class="flex-grow-1">
             <div class="nav-group-title">Main</div>
             @if($isAdmin)
-                <a href="{{ route('performance.index') }}" class="nav-link {{ request()->routeIs('performance.*') ? 'active' : '' }}">
+                <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                     <span class="icon">🏠</span> Dashboard
                 </a>
             @endif

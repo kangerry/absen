@@ -24,8 +24,8 @@ Route::post('logout', [AuthWebController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
     Route::get('/', function () {
-        return redirect()->route('performance.index');
-    });
+        return view('dashboard.index');
+    })->name('dashboard');
 
     Route::resource('employees', EmployeePageController::class);
     Route::get('employees/{employee}/device', [EmployeePageController::class, 'device'])->name('employees.device');
