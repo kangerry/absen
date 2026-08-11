@@ -102,7 +102,7 @@
         <div class="row align-items-center g-5">
             <div class="col-lg-7 order-2 order-lg-1 text-center text-lg-start">
                 <span class="thesis-label mb-4">Bawaslu Kabupaten Majalengka</span>
-                <h1 class="thesis-title mb-3">Sidang Skripsi S1 Universitas Bina Sarana Informatika</h1>
+                <h1 class="thesis-title mb-3">Universitas Bina Sarana Informatika</h1>
                 <div class="thesis-name mb-4">Nasywa Putri Khairani</div>
                 <p class="thesis-topic mb-0">
                     Sistem Informasi Absensi dan Monitoring WFH pada Bawaslu Kabupaten Majalengka
