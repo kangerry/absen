@@ -2565,27 +2565,33 @@ class AttendanceReportController extends Controller
                 return null;
             };
 
-            if ($employee->isSecurity()) {
-                return $findId(fn (string $name) => str_contains($name, 'pengamanan') || str_contains($name, 'satuan pengamanan') || str_contains($name, 'security'))
-                    ?? (int) $workShifts->first()->id;
-            }
-            if ($employee->isPramubakti()) {
-                return $findId(fn (string $name) => str_contains($name, 'pramubakti'))
+            $name = strtoupper(trim((string) $employee->name));
+            $name = preg_replace('/\s+/', ' ', $name) ?: $name;
+
+            // 1. Khusus 4 Pegawai:
+            // Majid & Herna -> Satuan Pengamanan
+            if ($name === 'MAJID NURHIDAYAT' || $name === 'HERNA HERNAWAN') {
+                return $findId(fn (string $n) => str_contains($n, 'satuan pengamanan') || str_contains($n, 'pengamanan') || str_contains($n, 'security') || str_contains($n, 'satpam'))
                     ?? (int) $workShifts->first()->id;
             }
 
-            $typeName = strtoupper((string) optional($employee->type)->name);
-            if ($typeName === 'ASN') {
-                if ($dow === 5) {
-                    return $findId(fn (string $name) => str_contains($name, 'jumat') || str_contains($name, "jum'at"))
-                        ?? $findId(fn (string $name) => str_contains($name, 'normal') && str_contains($name, 'asn'))
-                        ?? $findId(fn (string $name) => str_contains($name, 'asn') && ! str_contains($name, 'non'));
-                }
-                return $findId(fn (string $name) => str_contains($name, 'normal') && str_contains($name, 'asn'))
-                    ?? $findId(fn (string $name) => str_contains($name, 'asn') && ! str_contains($name, 'non') && ! str_contains($name, 'jumat') && ! str_contains($name, "jum'at"));
+            // Dani & Egi -> Pramubakti
+            if ($name === 'DANI ARIEF RAJASAWARDANA' || $name === 'DANI ARIEF RAJASAWARADANA' || $name === 'EGI INDRA PERMANA') {
+                return $findId(fn (string $n) => str_contains($n, 'pramubakti'))
+                    ?? (int) $workShifts->first()->id;
             }
 
-            return $findId(fn (string $name) => str_contains($name, 'non asn')) ?? (int) $workShifts->first()->id;
+            // 2. Selain 4 nama di atas:
+            // Jumat -> ASN Jumat, selain Jumat -> Normal ASN
+            if ($dow === 5) {
+                return $findId(fn (string $n) => str_contains($n, 'jumat') || str_contains($n, "jum'at"))
+                    ?? $findId(fn (string $n) => str_contains($n, 'normal') && str_contains($n, 'asn'))
+                    ?? (int) $workShifts->first()->id;
+            }
+
+            return $findId(fn (string $n) => str_contains($n, 'normal') && str_contains($n, 'asn'))
+                ?? $findId(fn (string $n) => str_contains($n, 'normal'))
+                ?? (int) $workShifts->first()->id;
         };
 
         $dateKeys = [];

@@ -471,49 +471,51 @@ class ScheduleMonthlyPageController extends Controller
 
         $name = $this->normalizeEmployeeName($employee);
 
-        $typeName = strtoupper((string) optional($employee->type)->name);
-        $position = strtolower((string) $employee->position);
-
         $findByName = function (string $needle) use ($shifts): ?int {
-            $needle = strtolower($needle);
+            $needle = strtolower(trim($needle));
+            // First check exact match
+            $match = $shifts->first(function ($shift) use ($needle) {
+                return strtolower(trim((string) $shift->shift_name)) === $needle;
+            });
+            if ($match) {
+                return (int) $match->id;
+            }
+            // Fallback to substring match
             $match = $shifts->first(function ($shift) use ($needle) {
                 return str_contains(strtolower((string) $shift->shift_name), $needle);
             });
-            return $match?->id;
+            return $match ? (int) $match->id : null;
         };
 
-        if ($employee->isPramubakti() && $date->dayOfWeekIso === 6) {
-            if ($name === 'EGI INDRA PERMANA') {
-                return $findByName('sore') ?? $findByName('siang') ?? $findByName('pramu') ?? $shifts->first()->id;
-            }
-
-            if ($name === 'DANI ARIEF RAJASAWARDANA') {
-                return $findByName('pramu') ?? $shifts->first()->id;
-            }
+        // 1. Khusus 4 Pegawai yang ditentukan:
+        // - Majid Nurhidayat & Herna Hernawan -> default "Satuan Pengamanan"
+        if ($name === 'MAJID NURHIDAYAT' || $name === 'HERNA HERNAWAN') {
+            return $findByName('Satuan Pengamanan')
+                ?? $findByName('Pengamanan')
+                ?? $findByName('Security')
+                ?? $findByName('Satpam')
+                ?? (int) $shifts->first()->id;
         }
 
-        if (str_contains($position, 'satpam') || str_contains($position, 'sat security') || str_contains($position, 'security')) {
-            $id = $findByName('satpam') ?? $findByName('security');
-            if ($id !== null) {
-                return $id;
-            }
+        // - Dani Arief Rajasawardana & Egi Indra Permana -> default "Pramubakti"
+        if ($name === 'DANI ARIEF RAJASAWARDANA' || $name === 'DANI ARIEF RAJASAWARADANA' || $name === 'EGI INDRA PERMANA') {
+            return $findByName('Pramubakti')
+                ?? (int) $shifts->first()->id;
         }
 
-        if (str_contains($position, 'pramu')) {
-            $id = $findByName('pramu');
-            if ($id !== null) {
-                return $id;
-            }
+        // 2. Selain nama-nama yang tercantum di atas:
+        // - Semua hari JUMAT harus "ASN Jumat"
+        // - Selain hari JUMAT harus "Normal ASN"
+        $dow = (int) $date->dayOfWeekIso;
+        if ($dow === 5) {
+            return $findByName('ASN Jumat')
+                ?? $findByName('Jumat')
+                ?? (int) $shifts->first()->id;
         }
 
-        if ($typeName === 'ASN') {
-            if ($date->dayOfWeekIso === 5) {
-                return $findByName('jumat') ?? $findByName('asn') ?? $shifts->first()->id;
-            }
-            return $findByName('asn') ?? $shifts->first()->id;
-        }
-
-        return $findByName('non asn') ?? $shifts->first()->id;
+        return $findByName('Normal ASN')
+            ?? $findByName('Normal')
+            ?? (int) $shifts->first()->id;
     }
 
     private function buildMonthlyScheduleXlsx(int $year, int $month, $employees, array $days, array $matrixType): string
