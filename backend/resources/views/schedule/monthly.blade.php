@@ -43,7 +43,7 @@
             <span class="badge" style="background:#d32f2f;">LIBUR</span>
             <span class="badge" style="background:#1565c0;">TBL</span>
             <span class="text-muted" style="font-size: 0.9rem;">
-                Default: Sabtu/Minggu LIBUR, Jumat WFH, tanggal hari libur dari menu Hari Libur = LIBUR. TBL = Tugas Belajar.
+                Default: Sabtu/Minggu LIBUR, Selasa & Jumat WFH, tanggal hari libur dari menu Hari Libur = LIBUR. TBL = Tugas Belajar.
             </span>
         </div>
 

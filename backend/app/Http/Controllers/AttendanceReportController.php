@@ -2640,9 +2640,9 @@ class AttendanceReportController extends Controller
             } elseif ($isWeekend || $isHoliday) {
                 $defaultType = 'LIBUR';
             } elseif ($typeName === 'ASN') {
-                $defaultType = (int) $date->dayOfWeekIso === 5 ? 'WFH' : 'WFO';
+                $defaultType = in_array((int) $date->dayOfWeekIso, [2, 5], true) ? 'WFH' : 'WFO';
             } else {
-                $defaultType = 'WFO';
+                $defaultType = in_array((int) $date->dayOfWeekIso, [2, 5], true) ? 'WFH' : 'WFO';
             }
 
             if ($defaultType === 'LIBUR') {

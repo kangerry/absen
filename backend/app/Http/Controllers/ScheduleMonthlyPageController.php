@@ -52,7 +52,7 @@ class ScheduleMonthlyPageController extends Controller
             return 'LIBUR';
         }
 
-        return $dow === 5 ? 'WFH' : 'WFO';
+        return in_array($dow, [2, 5], true) ? 'WFH' : 'WFO';
     }
 
     public function index(Request $request)
