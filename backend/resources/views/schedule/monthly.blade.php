@@ -40,10 +40,11 @@
         <div class="d-flex flex-wrap gap-2 mb-3">
             <span class="badge" style="background:#2e7d32;">WFO</span>
             <span class="badge" style="background:#fdd835;color:#000;">WFH</span>
+            <span class="badge" style="background:#87CEEB;color:#000;">WFA</span>
             <span class="badge" style="background:#d32f2f;">LIBUR</span>
             <span class="badge" style="background:#1565c0;">TBL</span>
             <span class="text-muted" style="font-size: 0.9rem;">
-                Default: Sabtu/Minggu LIBUR, Selasa & Jumat WFH, tanggal hari libur dari menu Hari Libur = LIBUR. TBL = Tugas Belajar.
+                Default: Sabtu/Minggu LIBUR, Selasa & Jumat WFH, tanggal hari libur dari menu Hari Libur = LIBUR. WFA = Work From Anywhere. TBL = Tugas Belajar.
             </span>
         </div>
 
@@ -83,6 +84,7 @@
                                     style="font-size: 11px; padding: 2px 4px; margin-bottom: 4px;">
                                     <option value="WFO" @selected($value === 'WFO')>WFO</option>
                                     <option value="WFH" @selected($value === 'WFH')>WFH</option>
+                                    <option value="WFA" @selected($value === 'WFA')>WFA</option>
                                     <option value="LIBUR" @selected($value === 'LIBUR')>LIBUR</option>
                                     <option value="TBL" @selected($value === 'TBL')>TBL</option>
                                 </select>
@@ -179,6 +181,9 @@
                 selectEl.style.color = '#fff';
             } else if (v === 'WFH') {
                 selectEl.style.backgroundColor = '#fdd835';
+                selectEl.style.color = '#000';
+            } else if (v === 'WFA') {
+                selectEl.style.backgroundColor = '#87CEEB';
                 selectEl.style.color = '#000';
             } else if (v === 'TBL') {
                 selectEl.style.backgroundColor = '#1565c0';

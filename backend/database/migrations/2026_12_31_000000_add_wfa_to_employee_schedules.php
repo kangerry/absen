@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        $driver = DB::getDriverName();
+
+        if ($driver === 'mysql') {
+            DB::statement("ALTER TABLE employee_schedules MODIFY COLUMN status ENUM('workday', 'off', 'study_assignment', 'wfa') DEFAULT 'workday'");
+        } else {
+            Schema::table('employee_schedules', function (Blueprint $table) {
+                $table->string('status')->default('workday')->change();
+            });
+        }
+    }
+
+    public function down(): void
+    {
+        $driver = DB::getDriverName();
+
+        if ($driver === 'mysql') {
+            DB::statement("ALTER TABLE employee_schedules MODIFY COLUMN status ENUM('workday', 'off', 'study_assignment') DEFAULT 'workday'");
+        } else {
+            Schema::table('employee_schedules', function (Blueprint $table) {
+                $table->enum('status', ['workday', 'off', 'study_assignment'])->default('workday')->change();
+            });
+        }
+    }
+};

@@ -176,6 +176,7 @@
                         'SAKIT' => '#008000', // Hijau
                         'IZIN' => '#ADD8E6', // Biru Muda
                         'WFH' => '#00008B', // Biru Tua
+                        'WFA' => '#87CEEB', // Biru Muda
                         'CUTI' => '#FFA500', // Orange
                         'PULANG CEPAT' => '#FFC0CB', // Pink
                         'IZIN MASUK TERLAMBAT' => '#800080', // Ungu
@@ -210,6 +211,7 @@
                         'TERLAMBAT',
                         'PULANG CEPAT',
                         'WFH',
+                        'WFA',
                         'SECURITY_HADIR',
                         'PRAMUBAKTI_HADIR',
                     ];
@@ -322,6 +324,10 @@
                         <div class="me-3 mb-1">
                             <span class="d-inline-block rounded" style="width: 18px; height: 10px; background-color: #00008B; border: 1px solid #ccc;"></span>
                             <span class="ms-1">WFH</span>
+                        </div>
+                        <div class="me-3 mb-1">
+                            <span class="d-inline-block rounded" style="width: 18px; height: 10px; background-color: #87CEEB; border: 1px solid #ccc;"></span>
+                            <span class="ms-1">WFA (Work From Anywhere)</span>
                         </div>
                         <div class="me-3 mb-1">
                             <span class="d-inline-block rounded" style="width: 18px; height: 10px; background-color: #FFA500; border: 1px solid #ccc;"></span>

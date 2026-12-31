@@ -118,6 +118,7 @@
             'SAKIT' => '#008000', // Hijau
             'IZIN' => '#ADD8E6', // Biru Muda (LightBlue)
             'WFH' => '#00008B', // Biru Tua (DarkBlue)
+            'WFA' => '#87CEEB', // Biru Muda
             'CUTI' => '#FFA500', // Orange
             'PULANG CEPAT' => '#FFC0CB', // Pink
             'IZIN MASUK TERLAMBAT' => '#800080', // Ungu
@@ -143,7 +144,7 @@
         $statusAsLabel = [
             'DL', 'SAKIT', 'IZIN', 'CUTI', 'TANPA KETERANGAN', 'ALPA', 
             'IZIN MASUK TERLAMBAT', 'TL-1', 'TL-2', 'TL-3', 'TERLAMBAT',
-            'PULANG CEPAT', 'WFH', 'SECURITY_HADIR', 'PRAMUBAKTI_HADIR'
+            'PULANG CEPAT', 'WFH', 'WFA', 'SECURITY_HADIR', 'PRAMUBAKTI_HADIR'
         ];
     @endphp
 
@@ -281,7 +282,7 @@
                         <td><span class="legend-color" style="background-color: #808080;"></span> Tidak Absen Pulang</td>
                     </tr>
                     <tr>
-                        <td></td>
+                        <td><span class="legend-color" style="background-color: #87CEEB;"></span> WFA (Work From Anywhere)</td>
                         <td><span class="legend-color" style="background-color: #FF0000;"></span> Alpa</td>
                     </tr>
                 </table>

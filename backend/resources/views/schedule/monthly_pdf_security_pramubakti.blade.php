@@ -67,6 +67,7 @@
 
         .bg-wfo { background-color: #38761d !important; color: #fff !important; }
         .bg-wfh { background-color: #ffff00 !important; color: #000 !important; }
+        .bg-wfa { background-color: #87CEEB !important; color: #000 !important; }
         .bg-libur { background-color: #ff0000 !important; color: #fff !important; }
         .bg-tbl { background-color: #0000ff !important; color: #fff !important; }
 
@@ -178,6 +179,7 @@
                             $class = '';
                             if ($type === 'WFO') $class = 'bg-wfo';
                             elseif ($type === 'WFH') $class = 'bg-wfh';
+                            elseif ($type === 'WFA') $class = 'bg-wfa';
                             elseif ($type === 'LIBUR') $class = 'bg-libur';
                             elseif ($type === 'TBL') $class = 'bg-tbl';
                         @endphp

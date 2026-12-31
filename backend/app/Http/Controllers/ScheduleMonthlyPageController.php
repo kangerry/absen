@@ -283,6 +283,8 @@ class ScheduleMonthlyPageController extends Controller
                         $matrixType[$employee->id][$dateKey] = 'LIBUR';
                     } elseif ($existing->status === 'study_assignment') {
                         $matrixType[$employee->id][$dateKey] = 'TBL';
+                    } elseif ($existing->status === 'wfa') {
+                        $matrixType[$employee->id][$dateKey] = 'WFA';
                     } else {
                         $matrixType[$employee->id][$dateKey] = $existing->is_wfh ? 'WFH' : 'WFO';
                     }
@@ -374,7 +376,7 @@ class ScheduleMonthlyPageController extends Controller
                     $value = $item['t'] ?? null;
                     $requestedShiftId = $item['s'] ?? null;
 
-                    if (! in_array($value, ['WFO', 'WFH', 'LIBUR', 'TBL'], true)) {
+                    if (! in_array($value, ['WFO', 'WFH', 'WFA', 'LIBUR', 'TBL'], true)) {
                         $date = Carbon::parse($dateKey);
                         $value = $this->defaultScheduleTypeFor($employee, $date, $holidays);
                     }
@@ -400,7 +402,7 @@ class ScheduleMonthlyPageController extends Controller
                             [
                                 'shift_id' => $shiftId,
                                 'is_wfh' => $value === 'WFH',
-                                'status' => 'workday',
+                                'status' => $value === 'WFA' ? 'wfa' : 'workday',
                             ]
                         );
                     }
@@ -602,6 +604,8 @@ class ScheduleMonthlyPageController extends Controller
                     $style = 8;
                 } elseif ($type === 'TBL') {
                     $style = 9;
+                } elseif ($type === 'WFA') {
+                    $style = 11;
                 }
 
                 $col = $colLetter(3 + $i);
@@ -649,7 +653,7 @@ class ScheduleMonthlyPageController extends Controller
             . '<font><b/><sz val="12"/><color theme="1"/><name val="Calibri"/><family val="2"/></font>'
             . '<font><b/><sz val="10"/><color theme="1"/><name val="Calibri"/><family val="2"/></font>'
             . '</fonts>'
-            . '<fills count="7">'
+            . '<fills count="8">'
             . '<fill><patternFill patternType="none"/></fill>'
             . '<fill><patternFill patternType="gray125"/></fill>'
             . '<fill><patternFill patternType="solid"><fgColor rgb="FFF2F2F2"/><bgColor indexed="64"/></patternFill></fill>'
@@ -657,13 +661,14 @@ class ScheduleMonthlyPageController extends Controller
             . '<fill><patternFill patternType="solid"><fgColor rgb="FFFFFF00"/><bgColor indexed="64"/></patternFill></fill>'
             . '<fill><patternFill patternType="solid"><fgColor rgb="FFFF0000"/><bgColor indexed="64"/></patternFill></fill>'
             . '<fill><patternFill patternType="solid"><fgColor rgb="FF0000FF"/><bgColor indexed="64"/></patternFill></fill>'
+            . '<fill><patternFill patternType="solid"><fgColor rgb="FF87CEEB"/><bgColor indexed="64"/></patternFill></fill>'
             . '</fills>'
             . '<borders count="2">'
             . '<border><left/><right/><top/><bottom/><diagonal/></border>'
             . '<border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border>'
             . '</borders>'
             . '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-            . '<cellXfs count="11">'
+            . '<cellXfs count="12">'
             . '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
             . '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
             . '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
@@ -675,6 +680,7 @@ class ScheduleMonthlyPageController extends Controller
             . '<xf numFmtId="0" fontId="0" fillId="5" borderId="1" xfId="0" applyFill="1" applyBorder="1"/>'
             . '<xf numFmtId="0" fontId="0" fillId="6" borderId="1" xfId="0" applyFill="1" applyBorder="1"/>'
             . '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/>'
+            . '<xf numFmtId="0" fontId="0" fillId="7" borderId="1" xfId="0" applyFill="1" applyBorder="1"/>'
             . '</cellXfs>'
             . '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
             . '</styleSheet>';

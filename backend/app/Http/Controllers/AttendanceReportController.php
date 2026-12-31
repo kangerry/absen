@@ -2036,7 +2036,7 @@ class AttendanceReportController extends Controller
         ];
         $statusAsLabel = [
             'DL', 'SAKIT', 'IZIN', 'CUTI', 'TANPA KETERANGAN', 'ALPA',
-            'IZIN MASUK TERLAMBAT', 'PULANG CEPAT', 'WFH', 'SECURITY_HADIR', 'PRAMUBAKTI_HADIR',
+            'IZIN MASUK TERLAMBAT', 'PULANG CEPAT', 'WFH', 'WFA', 'SECURITY_HADIR', 'PRAMUBAKTI_HADIR',
             'TL-1', 'TL-2', 'TL-3', 'TERLAMBAT',
         ];
         $statusStyleMap = [
@@ -2044,6 +2044,7 @@ class AttendanceReportController extends Controller
             'SAKIT' => 10,
             'IZIN' => 11,
             'WFH' => 12,
+            'WFA' => 40,
             'CUTI' => 13,
             'PULANG CEPAT' => 14,
             'IZIN MASUK TERLAMBAT' => 15,
@@ -2236,7 +2237,7 @@ class AttendanceReportController extends Controller
             [['CUTI', 'Cuti'], ['PULANG CEPAT', 'Izin Pulang Cepat']],
             [['IZIN MASUK TERLAMBAT', 'Izin Masuk Terlambat'], ['TL-1', 'TL-1 / TL-2 / TL-3']],
             [['TIDAK ABSEN MASUK', 'Tidak Absen Masuk'], ['TIDAK ABSEN PULANG', 'Tidak Absen Pulang']],
-            [['ALPA', 'Alpa'], [null, '']],
+            [['ALPA', 'Alpa'], ['WFA', 'WFA (Work From Anywhere)']],
         ];
 
         $legendStyleMap = [
@@ -2244,6 +2245,7 @@ class AttendanceReportController extends Controller
             'SAKIT' => 29,
             'IZIN' => 30,
             'WFH' => 31,
+            'WFA' => 41,
             'CUTI' => 32,
             'PULANG CEPAT' => 33,
             'IZIN MASUK TERLAMBAT' => 34,
@@ -2356,7 +2358,7 @@ class AttendanceReportController extends Controller
             . '<font><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font>'
             . '<font><sz val="8"/><color theme="1"/><name val="Calibri"/><family val="2"/></font>'
             . '</fonts>'
-            . '<fills count="18">'
+            . '<fills count="19">'
             . '<fill><patternFill patternType="none"/></fill>'
             . '<fill><patternFill patternType="gray125"/></fill>'
             . '<fill><patternFill patternType="solid"><fgColor rgb="FFF2F2F2"/><bgColor indexed="64"/></patternFill></fill>'
@@ -2375,13 +2377,14 @@ class AttendanceReportController extends Controller
             . '<fill><patternFill patternType="solid"><fgColor rgb="FF0D6EFD"/><bgColor indexed="64"/></patternFill></fill>'
             . '<fill><patternFill patternType="solid"><fgColor rgb="FF6F42C1"/><bgColor indexed="64"/></patternFill></fill>'
             . '<fill><patternFill patternType="solid"><fgColor rgb="FFFF8C00"/><bgColor indexed="64"/></patternFill></fill>'
+            . '<fill><patternFill patternType="solid"><fgColor rgb="FF87CEEB"/><bgColor indexed="64"/></patternFill></fill>'
             . '</fills>'
             . '<borders count="2">'
             . '<border><left/><right/><top/><bottom/><diagonal/></border>'
             . '<border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border>'
             . '</borders>'
             . '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-            . '<cellXfs count="40">'
+            . '<cellXfs count="42">'
             . '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
             . '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
             . '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
@@ -2422,6 +2425,8 @@ class AttendanceReportController extends Controller
             . '<xf numFmtId="0" fontId="0" fillId="12" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
             . '<xf numFmtId="0" fontId="3" fillId="17" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
             . '<xf numFmtId="0" fontId="0" fillId="17" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+            . '<xf numFmtId="0" fontId="0" fillId="18" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+            . '<xf numFmtId="0" fontId="0" fillId="18" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
             . '</cellXfs>'
             . '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
             . '</styleSheet>';
@@ -2808,7 +2813,9 @@ class AttendanceReportController extends Controller
             }
 
             if (! $leave) {
-                if ($effectiveScheduleStatus !== 'off' && $effectiveIsWfh) {
+                if ($effectiveScheduleStatus === 'wfa') {
+                    $status = 'WFA';
+                } elseif ($effectiveScheduleStatus !== 'off' && $effectiveIsWfh) {
                     $status = 'WFH';
                 } elseif ($attendance === null && $effectiveScheduleStatus !== null && $effectiveScheduleStatus !== 'off') {
                     $status = 'ALPA';

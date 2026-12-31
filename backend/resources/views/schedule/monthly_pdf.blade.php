@@ -75,6 +75,7 @@
         /* Warna sesuai gambar */
         .bg-wfo { background-color: #38761d !important; } /* Hijau Tua */
         .bg-wfh { background-color: #ffff00 !important; } /* Kuning */
+        .bg-wfa { background-color: #87CEEB !important; } /* Biru Muda */
         .bg-libur { background-color: #ff0000 !important; } /* Merah */
         .bg-tbl { background-color: #0000ff !important; color: #fff !important; } /* Biru */
 
@@ -163,6 +164,7 @@
                             $class = '';
                             if ($type === 'WFO') $class = 'bg-wfo';
                             elseif ($type === 'WFH') $class = 'bg-wfh';
+                            elseif ($type === 'WFA') $class = 'bg-wfa';
                             elseif ($type === 'LIBUR') $class = 'bg-libur';
                             elseif ($type === 'TBL') $class = 'bg-tbl';
                         @endphp
@@ -180,6 +182,7 @@
                     Keterangan: 
                     <span class="legend-box bg-wfo"></span> WFO
                     <span class="legend-box bg-wfh"></span> WFH
+                    <span class="legend-box bg-wfa"></span> WFA
                     <span class="legend-box bg-libur"></span> Libur
                 </div>
                 <div style="font-style: italic; margin-top: 5px; width: 80%;">
